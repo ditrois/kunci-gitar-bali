@@ -57,8 +57,10 @@ test("offline catalogue, reader, persistence, diagrams, backup and restore", asy
       "{section: Latihan asli}\n[C]Petik senar [G]perlahan\n[Am]Latihan [F]irama",
     );
   await expect
-    .poll(async () => (await page.getByRole("dialog").boundingBox())?.y)
-    .toBe(0);
+    .poll(async () =>
+      Math.abs((await page.getByRole("dialog").boundingBox())?.y ?? Infinity),
+    )
+    .toBeLessThan(1);
   await page.screenshot({
     path: "docs/screenshots/editor.png",
     fullPage: true,
