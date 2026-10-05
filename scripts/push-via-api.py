@@ -38,7 +38,8 @@ tree = api('git/trees', {'tree': entries})
 local_tree = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
 if tree['sha'] != local_tree:
     raise ValueError('Remote tree does not match local committed tree')
-commit = api('git/commits', {'message': 'Implement and verify offline songbook; record content and native release gates',
+message = subprocess.check_output(['git', 'log', '-1', '--format=%B'], text=True).strip()
+commit = api('git/commits', {'message': message,
                             'tree': tree['sha'], 'parents': [parent]})
 # GitHub rejects a non-fast-forward update if another writer moves the branch.
 api('git/refs/heads/main', {'sha': commit['sha'], 'force': False}, method='PATCH')

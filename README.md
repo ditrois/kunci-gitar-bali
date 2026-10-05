@@ -1,6 +1,6 @@
 # Kunci Gitar Bali
 
-An offline-first Balinese pop guitar songbook built with React Native, Expo, and TypeScript. Indonesian UI, ten source-linked catalogue entries, local personal charts, transposition, fingering diagrams, favorites, text controls, screen-awake mode, and backup/restore.
+An offline-first Balinese pop guitar songbook built with React Native, Expo Router, gluestack UI v3, NativeWind, and TypeScript. Indonesian UI, ten source-linked catalogue entries, local personal charts, transposition, fingering diagrams, favorites, text controls, screen-awake mode, and backup/restore.
 
 **Status:** reader implemented; the requested ten-song bundled-content MVP is pending authorized song content and native iPhone verification. Catalogue entries are titles and sources, not playable song charts. The built-in practice example is original and explicitly separate from catalogue songs.
 
@@ -18,6 +18,7 @@ npm start
 The app uses Expo SDK 57. Expo Go must support that SDK; otherwise use an EAS development build after configuring your own Expo project and credentials.
 
 ```sh
+npm run lint
 npm run typecheck
 npm test
 npm run export:web
@@ -43,6 +44,7 @@ Tracking issue: [MVP implementation and release gates](https://github.com/ditroi
 
 ## Documentation
 
+- [UI redesign and component provenance](docs/UI_REDESIGN.md)
 - [MVP plan and catalogue](docs/MVP_PLAN.md)
 - [Validation evidence and remaining work](docs/VALIDATION.md)
 - [Privacy](docs/PRIVACY.md)
