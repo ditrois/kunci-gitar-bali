@@ -2,15 +2,15 @@
 
 ## Verified locally on Linux
 
-| Check | Result | Scope |
-|---|---|---|
-| TypeScript | Pass | App, helpers, and test sources |
-| Logic tests | 6 pass | Chromatic transpose/reversal, slash chords, ChordPro anchors, fingering pitch classes, input/storage validation, catalogue provenance |
-| Browser E2E | 2 pass | Phone-sized Chromium viewport; flows below |
-| Web production export | Pass | Expo Metro bundle |
-| iOS JavaScript export | Pass | Hermes bundle generation only; not Xcode compilation or device execution |
-| Expo dependency versions | Pass | `npx expo install --check` |
-| Expo Doctor | 19/21 pass | Two online metadata/schema checks unavailable due connection/API failures; not claimed as passing |
+| Check                    | Result     | Scope                                                                                                                                 |
+| ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript               | Pass       | App, helpers, and test sources                                                                                                        |
+| Logic tests              | 6 pass     | Chromatic transpose/reversal, slash chords, ChordPro anchors, fingering pitch classes, input/storage validation, catalogue provenance |
+| Browser E2E              | 2 pass     | Phone-sized Chromium viewport; flows below                                                                                            |
+| Web production export    | Pass       | Expo Metro bundle                                                                                                                     |
+| iOS JavaScript export    | Pass       | Hermes bundle generation only; not Xcode compilation or device execution                                                              |
+| Expo dependency versions | Pass       | `npx expo install --check`                                                                                                            |
+| Expo Doctor              | 19/21 pass | Two online metadata/schema checks unavailable due connection/API failures; not claimed as passing                                     |
 
 Browser E2E covers title/artist search, favorites, content-use confirmation, chart import, chord display and transposition, basic diagrams, unsupported diagram fallback, text size persistence, reload persistence, explicit demo labeling, empty states, confirmed chart deletion, export/restore, and invalid backup rejection. Network is disabled after app initialization to verify local interaction; this does not establish web offline installation.
 
@@ -18,6 +18,8 @@ Screenshots use an original test exercise, not any pop-song transcription:
 
 - [Library](screenshots/library.png)
 - [Reader](screenshots/reader.png)
+
+GitHub Actions also passed for commit `5c0ae19`: [successful run](https://github.com/ditrois/kunci-gitar-bali/actions/runs/37324484926).
 
 Automated checks are defined in `.github/workflows/checks.yml`. CI status must be read from GitHub Actions; local success alone does not establish CI success.
 

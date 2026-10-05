@@ -39,6 +39,8 @@ This is a generic exercise, not a transcription of any catalogue song. Enter cho
 
 **Ekspor cadangan** downloads JSON on web and opens the system share sheet on native. **Pulihkan cadangan** accepts pasted JSON and replaces existing preferences and charts; retain a backup before restoring. Clearing browser data or deleting the native app removes local charts.
 
+Tracking issue: [MVP implementation and release gates](https://github.com/ditrois/kunci-gitar-bali/issues/1).
+
 ## Documentation
 
 - [MVP plan and catalogue](docs/MVP_PLAN.md)
