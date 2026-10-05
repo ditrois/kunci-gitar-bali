@@ -47,3 +47,7 @@ This is a generic exercise, not a transcription of any catalogue song. Enter cho
 - [Source provenance](src/catalogue.json)
 
 No credentials, website lyric bodies, recordings, or personal chart files are included.
+
+## GitHub upload fallback
+
+If HTTPS Git push is unavailable but the GitHub API is authorized, `python3 scripts/push-via-api.py` uploads the committed tree to this repository. It verifies every blob and the final tree against local Git, and updates `main` without force. Commit changes locally before invoking it.
