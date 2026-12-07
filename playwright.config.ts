@@ -3,8 +3,8 @@ export default defineConfig({
   testDir: "./tests",
   testMatch: "*.spec.ts",
   fullyParallel: false,
-  // CI builds the first development bundle inside the initial browser test.
-  timeout: process.env.CI ? 60000 : 30000,
+  // Single-CPU CI builds the first development bundle inside the initial test.
+  timeout: process.env.CI ? 120000 : 30000,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     channel: "chromium",
