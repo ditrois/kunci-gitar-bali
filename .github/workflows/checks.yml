@@ -29,7 +29,7 @@ jobs:
         uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
         if: runner.environment != 'self-hosted'
         with:
-          ruby-version: '3.4'
+          ruby-version: "3.4"
       - name: Validate isolated Ruby runtime
         if: runner.environment == 'self-hosted'
         run: ruby -ryaml -e 'abort "Ruby 3.4 required" unless RUBY_VERSION.start_with?("3.4.")'
