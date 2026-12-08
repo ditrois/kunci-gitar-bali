@@ -27,6 +27,19 @@ GitHub Actions also passed for commit `5c0ae19`: [successful run](https://github
 
 Automated checks are defined in `.github/workflows/checks.yml`. CI status must be read from GitHub Actions; local success alone does not establish CI success.
 
+## Public-source hardening — 9 December 2026
+
+Upgraded to Expo SDK 58 using Expo's dependency alignment. Dependency audit
+reports zero known vulnerabilities; Expo Doctor passes 20/20 checks. Eight
+logic tests and four Chromium browser tests pass, including inherited-property
+chord names and escaped full-size backup round-trips. Lint, TypeScript and
+formatting checks pass. TypeScript uses a stack-aware launcher for the deeply
+nested NativeWind/React Native types; no files or diagnostics are excluded.
+Web, iOS and Android JavaScript exports pass; these are not native device tests.
+Browser screenshots now go into ignored test-results instead of overwriting
+the original documentation images. CI uses pinned, read-only GitHub-hosted
+Ubuntu jobs and keeps the dependency audit mandatory.
+
 ## Outstanding requirements
 
 1. **Song content:** all ten entries are metadata only. Provide authorized lyrics/charts and document provenance before bundling; then conduct musical review. Sadar Beli's source is lyrics-only, so a guitar arrangement still needs to be prepared.
@@ -37,4 +50,8 @@ The requested ten-song native MVP is **not 100% complete**. The software reader 
 
 ## Repository upload
 
-Git HTTPS push returned an authentication error. The authorized GitHub API is used by `scripts/push-via-api.py` to upload the committed files, verify every blob SHA and the entire Git tree, create a commit, and advance main without force. Private personal charts, credentials, node_modules, build output, and website song bodies are excluded. Generated bundles can be recreated with the documented commands.
+The initial upload used a one-off GitHub API helper after an HTTPS authentication
+error. That helper is now retired; use authenticated Git and reviewed pull
+requests instead. Personal charts, credentials, node_modules, build output and
+website song bodies remain excluded. Generated bundles can be recreated with
+the documented commands.

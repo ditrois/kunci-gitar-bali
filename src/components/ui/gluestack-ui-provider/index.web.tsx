@@ -46,14 +46,7 @@ export function GluestackUIProvider({
   }, []);
 
   useSafeLayoutEffect(() => {
-    if (mode !== "system") {
-      const documentElement = document.documentElement;
-      if (documentElement) {
-        documentElement.classList.add(mode);
-        documentElement.classList.remove(mode === "light" ? "dark" : "light");
-        documentElement.style.colorScheme = mode;
-      }
-    }
+    script(mode);
   }, [mode]);
 
   useSafeLayoutEffect(() => {
@@ -63,7 +56,7 @@ export function GluestackUIProvider({
     media.addListener(handleMediaQuery);
 
     return () => media.removeListener(handleMediaQuery);
-  }, [handleMediaQuery]);
+  }, [handleMediaQuery, mode]);
 
   useSafeLayoutEffect(() => {
     if (typeof window !== "undefined") {
@@ -73,7 +66,7 @@ export function GluestackUIProvider({
         let style = head?.querySelector(`[id='${variableStyleTagId}']`);
         if (!style) {
           style = createStyle(variableStyleTagId);
-          style.innerHTML = cssVariablesWithMode;
+          style.textContent = cssVariablesWithMode;
           if (head) head.appendChild(style);
         }
       }
@@ -81,16 +74,8 @@ export function GluestackUIProvider({
   }, []);
 
   return (
-    <>
-      <script
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{
-          __html: `(${script.toString()})('${mode}')`,
-        }}
-      />
-      <OverlayProvider>
-        <ToastProvider>{props.children}</ToastProvider>
-      </OverlayProvider>
-    </>
+    <OverlayProvider>
+      <ToastProvider>{props.children}</ToastProvider>
+    </OverlayProvider>
   );
 }

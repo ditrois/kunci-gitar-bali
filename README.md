@@ -15,7 +15,7 @@ npm start
 # Use a Mac with Xcode for npm run ios.
 ```
 
-The app uses Expo SDK 57. Expo Go must support that SDK; otherwise use an EAS development build after configuring your own Expo project and credentials.
+The app uses Expo SDK 58. Expo Go must support that SDK; otherwise use an EAS development build after configuring your own Expo project and credentials.
 
 ```sh
 npm run lint
@@ -52,6 +52,12 @@ Tracking issue: [MVP implementation and release gates](https://github.com/ditroi
 
 No credentials, website lyric bodies, recordings, or personal chart files are included.
 
-## GitHub upload fallback
+## Security and contribution
 
-If HTTPS Git push is unavailable but the GitHub API is authorized, `python3 scripts/push-via-api.py` uploads the committed tree to this repository. It verifies every blob and the final tree against local Git, and updates `main` without force. Commit changes locally before invoking it.
+Use ordinary authenticated Git pushes and pull requests. The historical one-off
+API uploader is retired: constructing a new commit over the latest remote parent
+could overwrite another contributor's work from a stale local tree.
+
+Never commit personal chart backups, credentials, signing keys or licensed song
+content without permission. See [SECURITY.md](SECURITY.md). Public source access
+does not mean the native app is ready for an App Store release.
