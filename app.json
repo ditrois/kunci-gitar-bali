@@ -28,6 +28,6 @@
       "bundler": "metro"
     },
     "scheme": "kuncigitarbali",
-    "plugins": ["expo-router"]
+    "plugins": ["expo-router", "expo-status-bar"]
   }
 }

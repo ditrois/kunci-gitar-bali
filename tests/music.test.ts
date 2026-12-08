@@ -7,7 +7,7 @@ import {
   transpose,
   validateContent,
 } from "../src/music";
-import { decodeSaved } from "../src/storage";
+import { decodeSaved, decodeBackup, MAX_BACKUP_CHARS } from "../src/storage";
 import catalogue from "../src/catalogue.json";
 test("transpose keeps quality and transposes slash bass independently", () => {
   assert.equal(transpose("Bbmaj7/D", 2), "Cmaj7/E");
@@ -107,4 +107,31 @@ test("ten unique source-linked catalogue entries have no copied lyrics", () => {
     assert.equal(new URL(s.sourceUrl).hostname, "chordlagubali.blogspot.com");
     assert.equal(s.contentStatus, "awaiting-user-content");
   }
+});
+
+test("inherited object names are never returned as chord diagrams", () => {
+  for (const value of ["constructor", "__proto__", "toString", "valueOf"])
+    assert.equal(shapeFor(value), null);
+});
+
+test("largest valid exported backup survives JSON escaping and round-trips", () => {
+  const ids = catalogue.map((song) => song.id);
+  const chart = "[C]" + "\u0000".repeat(49997);
+  const saved = {
+    favorites: ids,
+    contents: Object.fromEntries(ids.map((id) => [id, chart])),
+    fontSize: 18,
+  };
+  const raw = JSON.stringify(saved, null, 2);
+  assert.ok(raw.length > 550000);
+  assert.ok(raw.length <= MAX_BACKUP_CHARS);
+  assert.deepEqual(decodeBackup(raw, ids), saved);
+  assert.throws(() => decodeBackup(" ".repeat(MAX_BACKUP_CHARS + 1), ids));
+  assert.throws(() => decodeSaved(" ".repeat(MAX_BACKUP_CHARS + 1), ids));
+  for (const bad of [
+    "{}",
+    "[]",
+    '{"favorites":[],"contents":[],"fontSize":18}',
+  ])
+    assert.throws(() => decodeBackup(bad, ids));
 });

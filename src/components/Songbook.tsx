@@ -51,7 +51,7 @@ import {
   transpose,
   validateContent,
 } from "../music";
-import { decodeSaved } from "../storage";
+import { decodeBackup, MAX_BACKUP_CHARS } from "../storage";
 import { useSongbook } from "../state";
 const C = { muted: "#96979F", amber: "#F1BA68", white: "#F7F5F0" };
 const ART = ["#735547", "#586355", "#614F68", "#526272", "#685D42"];
@@ -178,16 +178,7 @@ export default function Songbook() {
     }
     if (backupMode) {
       try {
-        const backup = JSON.parse(draft);
-        if (
-          !Array.isArray(backup?.favorites) ||
-          !backup?.contents ||
-          typeof backup.contents !== "object" ||
-          Array.isArray(backup.contents) ||
-          typeof backup.fontSize !== "number"
-        )
-          throw new Error("Invalid backup");
-        const restored = decodeSaved(draft, ids);
+        const restored = decodeBackup(draft, ids);
         setSaved(restored);
         closeEditor();
         setMessage("Cadangan berhasil dipulihkan.");
@@ -819,7 +810,7 @@ export default function Songbook() {
                   }
                   value={draft}
                   onChangeText={setDraft}
-                  maxLength={backupMode ? 550000 : 50000}
+                  maxLength={backupMode ? MAX_BACKUP_CHARS : 50000}
                   placeholder={
                     backupMode
                       ? '{"favorites": [], "contents": {}, "fontSize": 18}'

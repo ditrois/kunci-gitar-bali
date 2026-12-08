@@ -32,6 +32,12 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
+.env.*
+!.env.example
+*.keystore
+credentials.json
+kunci-gitar-bali-backup.json
 
 # typescript
 *.tsbuildinfo

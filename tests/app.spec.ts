@@ -28,9 +28,9 @@ test("offline catalogue, reader, persistence, diagrams, backup and restore", asy
   await expect(
     page.getByRole("button", { name: "Putri Bali, Lolot", exact: true }),
   ).toBeVisible();
-  fs.mkdirSync("docs/screenshots", { recursive: true });
+  fs.mkdirSync("test-results/documentation-screenshots", { recursive: true });
   await page.screenshot({
-    path: "docs/screenshots/library.png",
+    path: "test-results/documentation-screenshots/library.png",
     fullPage: true,
   });
   await page
@@ -62,7 +62,7 @@ test("offline catalogue, reader, persistence, diagrams, backup and restore", asy
     )
     .toBeLessThan(1);
   await page.screenshot({
-    path: "docs/screenshots/editor.png",
+    path: "test-results/documentation-screenshots/editor.png",
     fullPage: true,
   });
   await page.getByRole("button", { name: "Simpan", exact: true }).click();
@@ -95,7 +95,7 @@ test("offline catalogue, reader, persistence, diagrams, backup and restore", asy
   expect(lyric?.width).toBeGreaterThan(50);
   expect(lyric?.y).toBeLessThan(844);
   await page.screenshot({
-    path: "docs/screenshots/reader.png",
+    path: "test-results/documentation-screenshots/reader.png",
     fullPage: true,
   });
   await expect
@@ -219,7 +219,7 @@ test("settings navigation, direct song links, and compact layout", async ({
   await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
   await expect(page.getByText("Privat. Tanpa akun.")).toBeVisible();
   await page.screenshot({
-    path: "docs/screenshots/settings.png",
+    path: "test-results/documentation-screenshots/settings.png",
     fullPage: true,
   });
   await page.getByRole("button", { name: "Semua lagu", exact: true }).click();
@@ -228,7 +228,7 @@ test("settings navigation, direct song links, and compact layout", async ({
     page.getByRole("button", { name: "Putri Bali, Lolot", exact: true }),
   ).toBeVisible();
   await page.screenshot({
-    path: "docs/screenshots/library-compact.png",
+    path: "test-results/documentation-screenshots/library-compact.png",
     fullPage: true,
   });
   await page
@@ -238,4 +238,29 @@ test("settings navigation, direct song links, and compact layout", async ({
     page.getByRole("button", { name: "Tambah chord", exact: true }),
   ).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("prototype-looking chart tokens cannot crash the diagram view", async ({
+  page,
+}) => {
+  await page.goto("/song/song-1");
+  await page.getByRole("button", { name: "Tambah chord", exact: true }).click();
+  await page
+    .getByRole("textbox", { name: "Isi chord pribadi" })
+    .fill("[C]Latihan [constructor]aman [__proto__]tetap [toString]teks");
+  await page
+    .getByText("Saya berhak menggunakan konten ini.", { exact: true })
+    .click();
+  await page.getByRole("button", { name: "Simpan", exact: true }).click();
+  for (const token of ["constructor", "__proto__", "toString"]) {
+    await page.getByRole("button", { name: token, exact: true }).click();
+    await expect(
+      page.getByText(
+        `Diagram untuk ${token} belum tersedia. Chord tetap ditampilkan pada catatan.`,
+      ),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Tutup diagram", exact: true })
+      .click();
+  }
 });

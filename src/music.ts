@@ -104,7 +104,7 @@ export const SHAPES: Record<string, (number | null)[]> = {
   B7: [null, 2, 1, 2, 0, 2],
 };
 export function shapeFor(chord: string): (number | null)[] | null {
-  if (SHAPES[chord]) return SHAPES[chord];
+  if (Object.hasOwn(SHAPES, chord)) return SHAPES[chord];
   const match = /^([A-G](?:#|b)?)(m?)$/.exec(chord);
   if (!match) return null;
   const root = SHARPS.indexOf(FLATS[match[1]] ?? match[1]);

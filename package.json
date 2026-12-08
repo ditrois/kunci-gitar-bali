@@ -4,7 +4,7 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/html-elements": "^57.0.0",
-    "@expo/metro-runtime": "~57.0.16",
+    "@expo/metro-runtime": "~58.0.18",
     "@gluestack-ui/core": "3.0.12",
     "@gluestack-ui/utils": "3.0.12",
     "@react-aria/checkbox": "3.15.0",
@@ -17,47 +17,56 @@
     "@react-aria/utils": "3.30.0",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-stately/toggle": "3.8.0",
-    "babel-preset-expo": "~57.0.0",
+    "babel-preset-expo": "~58.0.0",
     "eslint": "^9",
-    "eslint-config-expo": "~57.0.2",
-    "expo": "~57.0.26",
-    "expo-constants": "~57.0.20",
-    "expo-keep-awake": "~57.0.2",
-    "expo-linking": "~57.0.11",
-    "expo-router": "~57.0.24",
-    "expo-status-bar": "~57.0.1",
+    "eslint-config-expo": "~58.0.4",
+    "expo": "~58.1.1",
+    "expo-constants": "~58.0.16",
+    "expo-keep-awake": "~58.0.4",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.34",
+    "expo-status-bar": "~58.0.5",
     "lucide-react-native": "^1.52.0",
     "nativewind": "4",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.3",
-    "react-native-reanimated": "4.5.1",
-    "react-native-safe-area-context": "~5.7.0",
-    "react-native-screens": "~4.26.0",
-    "react-native-svg": "15.15.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0",
     "react-native-web": "^0.21.2",
-    "react-native-worklets": "0.10.1",
+    "react-native-worklets": "0.13.0",
     "tailwindcss": "3.4.17"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.4",
-    "@types/react": "~19.2.2",
+    "@types/react": "~19.3.0",
     "prettier": "^3.9.9",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.12"
+    }
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || ^26.0.0 || >=27.0.0"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "typecheck": "node --stack_size=8192 node_modules/typescript/bin/tsc --noEmit",
+    "typecheck": "node scripts/typecheck.mjs",
     "test": "tsx --test tests/*.test.ts",
     "export:web": "expo export --platform web",
     "test:e2e": "playwright test",
     "format:check": "prettier --check App.tsx src tests playwright.config.ts app.json package.json tsconfig.json .github/workflows/checks.yml README.md docs/*.md",
     "lint": "expo lint"
   },
-  "private": true
+  "private": true,
+  "packageManager": "npm@10.9.9"
 }

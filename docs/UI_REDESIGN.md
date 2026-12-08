@@ -16,6 +16,11 @@ TypeScript checks every app and component source. Its script increases Node's st
 
 ## Verification
 
+The web provider now applies its theme in a layout effect rather than rendering
+an inline script tag. This avoids React 19.3's unsupported client-script warning
+and removes string-evaluated HTML/script insertion; upstream license notices are
+retained. System-theme subscriptions also follow the selected mode.
+
 Three phone-sized browser regression tests cover the redesigned library, reader, editor, settings, direct routes, persistence, offline interactions after initial load, and backup/restore. Screenshots are in `docs/screenshots/`; all chart text shown is an original test exercise. The tests check browser errors and reader/icon geometry as well as functional behavior. The expected network-disconnected resource error is excluded during the intentional offline test.
 
 Web production export and iOS Hermes export verify bundling. iOS export is not a native build or simulator test. Native safe areas, keyboard behavior, VoiceOver, and app lifecycle still require iPhone QA as described in [VALIDATION.md](VALIDATION.md).
